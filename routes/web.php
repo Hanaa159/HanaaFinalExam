@@ -22,6 +22,12 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
     Route::resource('courses', CoursesController::class)->only(['index', 'show']);
+    Route::post('courses', [CoursesController::class, 'store'])
+        ->middleware('permission:upload_content')
+        ->name('courses.store');
+    Route::post('courses/{course}/enroll', [CoursesController::class, 'enroll'])
+        ->middleware('permission:enroll_course')
+        ->name('courses.enroll');
 
     Route::post('courses/{course}/assignments', [AssignmentsController::class, 'store'])
         ->middleware('permission:upload_content')
